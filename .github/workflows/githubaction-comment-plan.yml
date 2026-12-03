@@ -153,7 +153,44 @@ jobs:
         aws-region: ${{ fromJSON(inputs.profiles)[6].region }}
         role-to-assume: ${{ fromJSON(inputs.profiles)[6].roleArn }}
         aws-profile: ${{ fromJSON(inputs.profiles)[6].name }}
+    - name: Initialize Error Log
+      run: touch error_log.txt
 
+    - name: Configure AWS Credentials via Profile 7
+      if: ${{ fromJSON(inputs.profiles)[7] != null }}
+      id: configure-aws-credentials-7
+      uses: aws-actions/configure-aws-credentials@v6
+      with:
+        aws-region: ${{ fromJSON(inputs.profiles)[7].region }}
+        role-to-assume: ${{ fromJSON(inputs.profiles)[7].roleArn }}
+        aws-profile: ${{ fromJSON(inputs.profiles)[7].name }}
+
+    - name: Configure AWS Credentials via Profile 8
+      if: ${{ fromJSON(inputs.profiles)[8] != null }}
+      id: configure-aws-credentials-8
+      uses: aws-actions/configure-aws-credentials@v6
+      with:
+        aws-region: ${{ fromJSON(inputs.profiles)[8].region }}
+        role-to-assume: ${{ fromJSON(inputs.profiles)[8].roleArn }}
+        aws-profile: ${{ fromJSON(inputs.profiles)[8].name }}
+
+    - name: Configure AWS Credentials via Profile 9
+      if: ${{ fromJSON(inputs.profiles)[9] != null }}
+      id: configure-aws-credentials-9
+      uses: aws-actions/configure-aws-credentials@v6
+      with:
+        aws-region: ${{ fromJSON(inputs.profiles)[9].region }}
+        role-to-assume: ${{ fromJSON(inputs.profiles)[9].roleArn }}
+        aws-profile: ${{ fromJSON(inputs.profiles)[9].name }}
+
+    - name: Configure AWS Credentials via Profile 10
+      if: ${{ fromJSON(inputs.profiles)[10] != null }}
+      id: configure-aws-credentials-10
+      uses: aws-actions/configure-aws-credentials@v6
+      with:
+        aws-region: ${{ fromJSON(inputs.profiles)[10].region }}
+        role-to-assume: ${{ fromJSON(inputs.profiles)[10].roleArn }}
+        aws-profile: ${{ fromJSON(inputs.profiles)[10].name }}
     - name: Initialize Error Log
       run: touch error_log.txt
 
