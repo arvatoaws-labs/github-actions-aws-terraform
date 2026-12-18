@@ -27,6 +27,12 @@ on:  # yamllint disable-line rule:truthy
         required: true
       TF_VAR_SDMS_CLIENT_SECRET:
         required: true
+      TF_VAR_SILENCE_API_PASSWORD:
+        description: Optional password for patch-window monitoring silences
+        required: false
+      TF_VAR_PROM_PROD_ENDPOINT:
+        description: Optional Prometheus remote-write endpoint
+        required: false
 
 jobs:
   init:
@@ -66,3 +72,5 @@ jobs:
       TF_VAR_SDMS_OCP_APIM_SUBSCRIPTION_KEY: ${{ secrets.TF_VAR_SDMS_OCP_APIM_SUBSCRIPTION_KEY }}
       TF_VAR_SDMS_AUTH_RESOURCE: ${{ secrets.TF_VAR_SDMS_AUTH_RESOURCE }}
       TF_VAR_SDMS_CLIENT_SECRET: ${{ secrets.TF_VAR_SDMS_CLIENT_SECRET }}
+      TF_VAR_SILENCE_API_PASSWORD: ${{ secrets.TF_VAR_SILENCE_API_PASSWORD }}
+      TF_VAR_PROM_PROD_ENDPOINT: ${{ secrets.TF_VAR_PROM_PROD_ENDPOINT }}

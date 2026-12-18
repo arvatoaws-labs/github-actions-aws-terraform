@@ -56,6 +56,12 @@ on:  # yamllint disable-line rule:truthy
         required: true
       TF_VAR_SDMS_CLIENT_SECRET:
         required: true
+      TF_VAR_SILENCE_API_PASSWORD:
+        description: Optional password for patch-window monitoring silences
+        required: false
+      TF_VAR_PROM_PROD_ENDPOINT:
+        description: Optional Prometheus remote-write endpoint
+        required: false
 jobs:
   tofu:
     name: 'Plan Tofu'
@@ -220,6 +226,10 @@ jobs:
         # Loop over each secret in the GitHub Actions environment
         for key in $SECRETS; do
           value=$(echo "$SECRETS_JSON" | jq -r ".[\"$key\"]")
+          # Unset optional inputs must not override another stack's defaults.
+          if [[ -z "$value" ]] && [[ "$key" == TF_VAR_SILENCE_API_PASSWORD || "$key" == TF_VAR_PROM_PROD_ENDPOINT ]]; then
+            continue
+          fi
           # Check if the secret name has the prefix "TF_VAR_"
           if [[ $key == TF_VAR_* ]]; then
             # Add the secret as an input variable to the tofu command
